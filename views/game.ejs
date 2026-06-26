@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>승부차기 게임</title>
+    <style>
+        body {
+            background-color: #e6f7ff; 
+            text-align: center;
+            font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+        }
+        .container {
+            width: 500px;
+            margin: 30px auto;
+            background-color: white;
+            border: 4px solid #333; 
+            border-radius: 10px;
+            padding: 20px;
+        }
+        h1 {
+            color: #000;
+            font-size: 24px;
+        }
+        .score-board {
+            border: 2px dashed #999; 
+            padding: 10px;
+            margin-bottom: 20px;
+            background-color: #fffacd; 
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .field {
+            width: 400px;
+            height: 200px;
+            background-color: #2e8b57; 
+            margin: 0 auto;
+            border: 5px solid white;
+            outline: 3px solid black;
+            position: relative;
+        }
+        
+        #goalkeeper {
+            font-size: 50px;
+            position: absolute;
+            bottom: 50px;
+            left: 175px; /*중앙 */
+            transition: 0.3s; 
+        }
+        #ball {
+            font-size: 40px;
+            position: absolute;
+            bottom: 10px;
+            left: 180px; /* 중앙 */
+            transition: 0.3s;
+        }
+
+        .result-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 15px 0;
+            height: 30px; 
+        }
+
+        .btn-wrap {
+            margin-bottom: 15px;
+        }
+        .btn-shoot {
+            font-size: 16px;
+            font-weight: bold;
+            padding: 10px 20px;
+            margin: 0 5px;
+            background-color: #f0f0f0;
+            border: 2px solid #333;
+            cursor: pointer;
+        }
+        .btn-shoot:hover {
+            background-color: #ddd;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: blue;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚽ 두근두근 승부차기 ⚽</h1>
+        
+        <div class="score-board">
+            슛 횟수: <span id="attempts">0</span> 번 | 
+            <span style="color: green;">골: <span id="goals">0</span> 번</span>
+        </div>
+
+        <div class="field">
+            <div id="goalkeeper">🧤</div>
+            <div id="ball">⚽</div>
+        </div>
+
+        <div id="message" class="result-text">어디로 찰까요?</div>
+
+        <div class="btn-wrap">
+            <button class="btn-shoot" onclick="shoot('left')">왼쪽</button>
+            <button class="btn-shoot" onclick="shoot('center')">가운데</button>
+            <button class="btn-shoot" onclick="shoot('right')">오른쪽</button>
+        </div>
+
+        <a href="/" class="back-link">메인으로 돌아가기</a>
+    </div>
+
+    <script>
+        var goals = 0;
+        var attempts = 0;
+        var isPlaying = false;
+
+        function shoot(userDirection) {
+            if (isPlaying == true) {
+                return;
+            }
+            isPlaying = true;
+
+            attempts = attempts + 1;
+            document.getElementById('attempts').innerText = attempts;
+            document.getElementById('message').innerText = "슛!!";
+            document.getElementById('message').style.color = "black";
+
+            var ball = document.getElementById('ball');
+            var gk = document.getElementById('goalkeeper');
+
+            // 1, 2, 3 중 랜덤 뽑기
+            var randomNum = Math.floor(Math.random() * 3) + 1;
+            var gkDirection = "";
+            
+            if (randomNum == 1) gkDirection = "left";
+            else if (randomNum == 2) gkDirection = "center";
+            else gkDirection = "right";
+
+            // 공 움직이기
+            if (userDirection == 'left') ball.style.left = '50px';
+            else if (userDirection == 'center') ball.style.left = '180px';
+            else if (userDirection == 'right') ball.style.left = '310px';
+            
+            ball.style.bottom = '120px'; // 공 위로 올라가기
+
+            // 골키퍼 움직이기
+            if (gkDirection == 'left') gk.style.left = '50px';
+            else if (gkDirection == 'center') gk.style.left = '175px';
+            else if (gkDirection == 'right') gk.style.left = '300px';
+
+            // 0.4초 뒤에 결과
+            setTimeout(function() {
+                if (userDirection == gkDirection) {
+                    document.getElementById('message').innerText = "아깝다! 골키퍼가 막았습니다!";
+                    document.getElementById('message').style.color = "red";
+                } else {
+                    goals = goals + 1;
+                    document.getElementById('goals').innerText = goals;
+                    document.getElementById('message').innerText = "골인!! 멋진 슛입니다!";
+                    document.getElementById('message').style.color = "green";
+                }
+
+                // 1.5초 뒤에 다시 제자리
+                setTimeout(resetGame, 1500);
+
+            }, 400);
+        }
+
+        function resetGame() {
+            var ball = document.getElementById('ball');
+            var gk = document.getElementById('goalkeeper');
+            
+            // 원래 위치로 복귀
+            ball.style.left = '180px';
+            ball.style.bottom = '10px';
+            gk.style.left = '175px';
+            
+            document.getElementById('message').innerText = "어디로 찰까요?";
+            document.getElementById('message').style.color = "black";
+            
+            isPlaying = false;
+        }
+    </script>
+</body>
+</html>

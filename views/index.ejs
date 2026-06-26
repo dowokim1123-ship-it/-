@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 월드컵 32장 진출 시뮬레이터</title>
+    <style>
+        body { 
+            font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; 
+            background-color: #f4f6f9; 
+            color: #333; 
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            background-color: #ffffff; 
+            padding: 30px; 
+            border: 1px solid #ccc;
+            border-radius: 8px; 
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.1); 
+        }
+
+        h1 { 
+            text-align: center; 
+            color: #2c3e50; 
+            border-bottom: 2px solid #2c3e50; 
+            padding-bottom: 10px;
+        }
+        
+        .subtitle { 
+            text-align: center; 
+            color: #666; 
+            margin-bottom: 20px; 
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-bottom: 30px; 
+        }
+        th, td { 
+            border: 1px solid #ddd; 
+            padding: 12px; 
+            text-align: center; 
+        }
+        th { 
+            background-color: #34495e; 
+            color: white; 
+        }
+
+        .advance { background-color: #e8f8f5; font-weight: bold; }
+        .korea-row { color: #d35400; font-weight: bold; background-color: #fdf2e9; }
+
+        .form-box { 
+            background-color: #fafafa; 
+            padding: 20px; 
+            border: 1px solid #ddd; 
+            border-radius: 5px; 
+        }
+        
+        h2 { font-size: 18px; margin-top: 0; }
+        
+        .match-group-title { 
+            font-weight: bold; 
+            color: #555; 
+            margin-top: 20px; 
+            margin-bottom: 10px; 
+            border-bottom: 1px dashed #aaa; 
+        }
+        
+        .match-row { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            margin-bottom: 10px; 
+        }
+        
+     .match-row label { 
+            width: 180px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 8px; 
+            white-space: nowrap; 
+        }
+        
+        .vs { 
+            margin: 0 15px; 
+            color: #888; 
+            font-size: 14px; 
+        }
+        
+        input[type="number"] { 
+            width: 50px; 
+            padding: 5px; 
+            text-align: center; 
+            border: 1px solid #999; 
+            border-radius: 3px; 
+        }
+
+        .btn-group { 
+            text-align: center; 
+            margin-top: 25px; 
+        }
+        
+        .btn { 
+            padding: 10px 20px; 
+            border: 1px solid #333; 
+            cursor: pointer; 
+            font-size: 15px; 
+            text-decoration: none; 
+            display: inline-block; 
+            margin: 0 5px;
+            color: white;
+        }
+        
+        .btn-primary { background-color: #007bff; border-color: #0056b3; }
+        .btn-primary:hover { background-color: #0056b3; }
+        
+        .btn-secondary { background-color: #6c757d; border-color: #545b62; }
+        .btn-secondary:hover { background-color: #5a6268; }
+        
+        .btn-game { background-color: #28a745; border-color: #1e7e34; }
+        .btn-game:hover { background-color: #218838; }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚽ 2026 월드컵 32강 진출 시뮬레이터</h1>
+        <p class="subtitle">총 6경기의 결과를 예측하여 최종 순위를 확인하세요.</p>
+        
+        <table>
+            <tr>
+                <th>순위</th>
+                <th>국가</th>
+                <th>승점</th>
+                <th>득점</th>
+                <th>실점</th>
+                <th>득실차</th>
+            </tr>
+            <% teams.forEach(function(team, index) { %>
+                <tr class="<%= index < 2 ? 'advance' : '' %> <%= team.name === '대한민국' ? 'korea-row' : '' %>">
+                    <td><%= index + 1 %> <%= index < 2 ? '🏆' : '' %></td>
+                    <td><%= team.name %></td>
+                    <td><%= team.pts %></td>
+                    <td><%= team.gf %></td>
+                    <td><%= team.ga %></td>
+                    <td><%= team.gd > 0 ? '+' + team.gd : team.gd %></td>
+                </tr>
+            <% }); %>
+        </table>
+
+        <div class="form-box">
+            <h2>스코어 입력 (총 6경기)</h2>
+            <form action="/predict" method="POST">
+                
+                <div class="match-group-title">1차전</div>
+                <div class="match-row">
+                    <label>대한민국 🇰🇷 <input type="number" name="kr_mx_kr" value="0" min="0"></label> 
+                    <span class="vs">VS</span>
+                    <label><input type="number" name="kr_mx_mx" value="0" min="0"> 🇲🇽 멕시코</label>
+                </div>
+                <div class="match-row">
+                    <label>체코 🇨🇿 <input type="number" name="cz_sa_cz" value="0" min="0"></label> 
+                    <span class="vs">VS</span>
+                    <label><input type="number" name="cz_sa_sa" value="0" min="0"> 🇿🇦 남아공</label>
+                </div>
+
+                <div class="match-group-title">2차전</div>
+                <div class="match-row">
+                    <label>대한민국 🇰🇷 <input type="number" name="kr_cz_kr" value="0" min="0"></label> 
+                    <span class="vs">VS</span>
+                    <label><input type="number" name="kr_cz_cz" value="0" min="0"> 🇨🇿 체코</label>
+                </div>
+                <div class="match-row">
+                    <label>멕시코 🇲🇽 <input type="number" name="mx_sa_mx" value="0" min="0"></label> 
+                    <span class="vs">VS</span>
+                    <label><input type="number" name="mx_sa_sa" value="0" min="0"> 🇿🇦 남아공</label>
+                </div>
+
+                <div class="match-group-title">3차전</div>
+                <div class="match-row">
+                    <label>대한민국 🇰🇷 <input type="number" name="kr_sa_kr" value="0" min="0"></label> 
+                    <span class="vs">VS</span>
+                    <label><input type="number" name="kr_sa_sa" value="0" min="0"> 🇿🇦 남아공</label>
+                </div>
+                <div class="match-row">
+                    <label>멕시코 🇲🇽 <input type="number" name="mx_cz_mx" value="0" min="0"></label> 
+                    <span class="vs">VS</span>
+                    <label><input type="number" name="mx_cz_cz" value="0" min="0"> 🇨🇿 체코</label>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">결과 시뮬레이션</button>
+                    <a href="/" class="btn btn-secondary">초기화</a>
+                    <a href="/game" class="btn btn-game">승부차기 게임하기</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
